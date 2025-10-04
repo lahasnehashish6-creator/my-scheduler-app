@@ -1,0 +1,204 @@
+/* File: src/App.css */
+.app-container {
+  max-width: 1400px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--text-primary);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 30px;
+}
+
+.left-panel, .right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Common Card Styling */
+.card {
+  background-color: var(--background-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.card h3 {
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  color: var(--accent-primary);
+}
+
+/* Form Elements Styling */
+input, select, button, textarea {
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+button {
+  background-color: var(--accent-primary);
+  color: white;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--accent-hover);
+}
+
+button:disabled {
+  background-color: #30363d;
+  cursor: not-allowed;
+}
+
+.danger-btn {
+  background-color: var(--danger-color);
+}
+.danger-btn:hover {
+  background-color: #da3633;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Add these styles to the end of src/App.css */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.stat-item {
+  background-color: var(--background-primary);
+  padding: 15px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.9em;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+/* REPLACE your old Gantt chart styles in src/App.css with this block */
+
+.gantt-chart-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 30px; /* Space for the timeline ruler */
+}
+
+/* NEW: Grid lines container */
+.gantt-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px; /* Match the height of the bars */
+  z-index: 1;
+}
+
+/* NEW: Individual grid line style */
+.grid-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--border-color);
+}
+
+.gantt-bars {
+  display: flex;
+  height: 50px;
+  background-color: var(--background-primary);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative; /* Must be relative to sit on top of the grid */
+  z-index: 2; /* Ensure bars are on top of the grid */
+  margin-bottom: 10px;
+}
+
+.gantt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: white;
+  font-weight: 500;
+  border-right: 1px solid rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  transition: filter 0.2s ease-in-out, transform 0.2s ease-in-out; /* Smooth transition for hover */
+  cursor: pointer;
+}
+
+.gantt-bar:hover {
+  filter: brightness(1.2); /* Make the bar brighter on hover */
+  transform: scaleY(1.05); /* Slightly increase height on hover */
+}
+
+.gantt-bar-label {
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+}
+
+
+.timeline-ruler {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  border-top: 1px solid var(--text-secondary);
+}
+
+.timeline-tick {
+  position: absolute;
+  height: 100%;
+  top: 0;
+}
+
+.timeline-tick::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 8px;
+  background-color: var(--text-secondary);
+}
+
+.tick-label {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  transform: translateX(-50%); /* Center the text on the tick */
+  font-size: 0.8em;
+  color: var(--text-secondary);
+}
